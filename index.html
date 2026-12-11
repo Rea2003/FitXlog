@@ -1,102 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <title>FiTXLOG: Homepage</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitXLog — Make every move count</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-
-    <section class="header m-0 p-0 pt-3 text-center " style="background-image: url('pexels-victorfreitas-841130.jpg')">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-2 text-white">
-                    <h3 >FiTXLOG</h3>
-                </div>
-                <div class="col-md-10 text-end p-3 ms-5">
-                    <a href="index.html" class="btn btn-primary">Home</a>
-                    <a href="#features" class="btn btn-outline-primary">Features</a>
-                    <a href="#aboutus" class="btn btn-outline-primary">About Us</a>
-                </div>
-            </div>
-
-            <div class="action text-center mt-5 p-3">
-                <h1 class="text-white">GET FiT n HEALTHY</h1>
-                <h3 class="text-white">with</h3>
-                <h2 class="text-white">FiTXLOG</h2>
-                <a href="userdetails.html" class="btn btn-success mt-4 p-3">Get Started</a>
-            </div>
-        </div>
+<body class="landing">
+  <header class="site-header">
+    <nav class="landing-nav wrap" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark">X</span> FIT<span>X</span>LOG<span class="brand-dot">.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="landing-menu" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+      <div class="landing-menu" id="landing-menu">
+        <a class="current" href="index.html" aria-current="page">Home</a>
+        <a href="#features">Features</a>
+        <a href="#aboutus">About us</a>
+        <a class="nav-cta" href="userdetails.html">Start your journey <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-content">
+        <div class="eyebrow"><span></span> YOUR JOURNEY STARTS HERE</div>
+        <h1>MAKE EVERY<br><em>MOVE</em> COUNT<span class="accent">.</span></h1>
+        <p>Stronger habits. Real progress. FitXLog gives you the tools to track your training and keep moving forward.</p>
+        <div class="hero-actions"><a class="button-lime" href="userdetails.html">Get started <span>↗</span></a><a class="text-link" href="#features">Explore features <span>↓</span></a></div>
+        <div class="hero-bottom"><span>BUILT FOR YOUR EVERYDAY</span><span>01 / 03 &nbsp; — &nbsp; THE JOURNEY</span></div>
+      </div>
     </section>
-
-    <section class="Tracker container mt-5 pt-5 container-fluid">
-        <div class="row text-center mt-3 pb-5">
-            <h2 id="features">Features</h2>
-
+    <section class="features-section" id="features">
+      <div class="wrap">
+        <div class="section-heading"><div><div class="section-label"><span>01</span> / THE TOOLKIT</div><h2>YOUR PROGRESS,<br><em>IN YOUR HANDS.</em></h2></div><p>Everything you need to show up, put in the work, and see how far you've come.</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">↗</div><span class="feature-number">01 / TRACK</span><h3>Log the work.</h3><p>Keep a record of every workout and build consistency, one session at a time.</p><a href="Workoutlog.html" aria-label="Open workout log">↗</a></article>
+          <article class="feature-card"><div class="feature-icon">▥</div><span class="feature-number">02 / UNDERSTAND</span><h3>See your progress.</h3><p>Turn your training into a clear picture with visuals that show your journey.</p><a href="statistics.html" aria-label="Open statistics">↗</a></article>
+          <article class="feature-card"><div class="feature-icon">◎</div><span class="feature-number">03 / ACHIEVE</span><h3>Set your sights.</h3><p>Give your hard work direction with goals that keep you moving forward.</p><a href="goals.html" aria-label="Open goals">↗</a></article>
         </div>
-        <div class="row mt-2 mb-5 "> 
-            <div class="col-md-4 p-3 hover-zoom ">
-                <div class="card ">
-                    <img src="https://images.pexels.com/photos/2827392/pexels-photo-2827392.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img-top " alt="Workout">
-                    <div class="card-body">
-                        <h5 class="card-title">Workout Log</h5>
-                        <p class="card-text">Track your workouts and monitor your progress with ease. Keep a history of all your exercises to stay consistent.</p>
-                       
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 p-3 hover-zoom ">
-                <div class="card ">
-                    <img src="img/pexels-aurelijus-u-2148621102-30711884.jpg" class="card-img-top" alt="Workout">
-                    <div class="card-body">
-                        <h5 class="card-title">Visuals</h5>
-                        <p class="card-text">Analyze your performance with detailed graphs and charts. See trends in your fitness journey over time.</p>
-                    </div>
-                </div>
-            </div>
-            
-           
-            
-
-            <div class="col-md-4 p-3 hover-zoom ">
-                <div class="card ">
-                    <img src="https://images.pexels.com/photos/669986/pexels-photo-669986.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img-top" alt="Workout">
-                    <div class="card-body">
-                        <h5 class="card-title">Goal Tracking</h5>
-                        <p class="card-text">Set and achieve your fitness goals with our structured tracking system. Celebrate your milestones!</p>
-                       
-                    </div>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
-    <article class="bg-primary-subtle p-5 mt-5" >
-        <section class="aboutus container mt-5  rounded pt-5">
-            <div class="row align-items-center">
-                <div class="col-md-6 text-center">
-                    <img src="https://images.pexels.com/photos/1552108/pexels-photo-1552108.jpeg?auto=compress&cs=tinysrgb&w=600" class="img-fluid rounded" alt="About FiTXLOG">
-                </div>
-                <div class="col-md-6 p-3">
-                    <h2 id="aboutus">About Us</h2>
-                    <p>FitXLog is a powerful fitness tracking website designed to help users stay on top of their health and wellness goals. It offers an intuitive interface for logging workouts, trac[...]
-                </div>
-            </div>
-        </section>
-
-    </article>
-     
-    <section class="row">
-        <footer class="footer text-center text-white bg-dark mt-5 p-3">
-            <p>FiTXLOG © 2025. All Rights Reserved.</p>
-        </footer>
-
-    </section>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
+    <section class="about-section" id="aboutus"><div class="wrap about-grid"><div class="about-image" role="img" aria-label="Athlete training in a gym"><span>SHOW UP FOR YOU. / EVERY DAY.</span></div><div class="about-copy"><div class="section-label"><span>02</span> / OUR PURPOSE</div><h2>IT'S YOU<br>VS. <em>YOU.</em></h2><p>Fitness isn't about being better than someone else. It's about showing up for yourself, again and again.</p><p>FitXLog helps you keep track of the work, celebrate your wins, and make progress on your own terms.</p><a class="button-dark" href="userdetails.html">Let's get moving <span>↗</span></a></div></div></section>
+  </main>
+  <footer class="landing-footer"><div class="wrap footer-inner"><a class="brand" href="index.html"><span class="brand-mark">X</span> FIT<span>X</span>LOG<span class="brand-dot">.</span></a><p>BUILT FOR THE WORK YOU PUT IN.</p><span>© 2025 FITXLOG</span></div></footer>
+  <script src="navigation.js"></script>
 </body>
 </html>
