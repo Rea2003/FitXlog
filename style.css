@@ -43,3 +43,26 @@
 @media(max-width:991px) and (min-width:768px){.sidebar .nav-link{font-size:12px;padding:12px 8px}.sidebar .navbar{padding:16px 8px}.app-topbar{padding:0 20px}}
 @media(max-width:767px){.app-body .app-content{padding:35px 20px 65px!important}.stats-grid{grid-template-columns:1fr;gap:10px}.stat-card{min-height:0;padding:18px}.stat-card strong{font-size:36px;margin:8px 0 2px}.charts-grid{grid-template-columns:1fr}.chart-area{height:230px}.app-topbar{min-height:68px}.topbar-label{display:none}.topbar-links{margin-left:auto}.topbar-links .btn{margin-right:0!important}.profile-grid{gap:0!important}.details-page .glassmorphism{padding:26px!important}}
 @media(max-width:350px){.topbar-links .btn{font-size:10px;padding:6px}.app-topbar{padding-left:12px;padding-right:12px}}
+/* Accessible menu and progress controls */
+.app-layout{position:relative}
+.app-layout>.col-md-10{width:100%}
+.app-layout .sidebar{display:none!important;position:absolute;z-index:20;top:68px;left:0;width:min(290px,100%);min-height:0;padding-top:0!important;box-shadow:0 15px 30px #0003}
+.app-layout .sidebar.is-open{display:block!important}
+.app-layout .sidebar .sticky-top{position:static}
+.app-layout .sidebar .navbar{display:none}
+.app-layout .sidebar .nav{margin-top:0!important}
+.app-menu-toggle,.details-page .menu-toggle{display:flex;color:#263020;border-color:#c8d0c0}
+.details-page .menu-toggle{color:#fff;border-color:#ffffff66}
+.details-page .navbar .container{position:relative}
+.details-menu{display:none;position:absolute;top:calc(100% + 8px);left:auto;right:0;min-width:210px;background:#1b201b;padding:14px;flex-direction:column;gap:6px;box-shadow:0 15px 25px #0003}
+.details-menu.is-open{display:flex}
+.details-menu .btn{margin:0!important;text-align:left}
+.entry-item{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px;border-radius:6px!important}
+.entry-item strong,.entry-item small{display:block;overflow-wrap:anywhere}
+.entry-item small{color:#7b8377;margin-top:4px}
+.entry-action{flex-shrink:0;border:1px solid #dbe5c6;background:#f5f8ec;color:#36482a;padding:8px 12px;border-radius:5px;font-size:12px;font-weight:700}
+.entry-action[aria-pressed=true]{background:#e4f2ba;border-color:#c7e48a}
+.empty-state{color:#7b8377;font-size:14px}
+.goal-progress{max-width:760px}.goal-progress p{font-size:13px;color:#737b70;margin-bottom:10px}.goal-progress .progress{height:12px;background:#e2e8da}.goal-progress .progress-bar{background:#9bc532;transition:width .25s ease}
+@media(max-width:767px){.app-layout .sidebar{width:100%}.entry-item{align-items:flex-start}.entry-action{white-space:nowrap}.details-menu{left:0;right:0}}
+.app-body .navbar.bg-light{padding-top:0;padding-bottom:0}
