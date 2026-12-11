@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workout Log | FitXLog</title>
+    <title>Statistics | FitXLog</title>
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
@@ -50,58 +50,20 @@
                         </div>
                     </div>
                 </nav>
-                <div class="container mt-2 p-5">
-                    <h2 class="mt-3 mb-5 p-1 text-center">Workout Visuals</h2>
-                    
-            
-                
-                    <div class="row mt-4 border-bottom border-dark pb-5 ps-1">
-                        <div class="col-md-4">
-                            <div class="card p-3 text-center mt-1 hover hover-zoom">
-                                <h4>Total Workouts</h4>
-                                <p id="totalWorkouts" class="fs-3 text-primary">0</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4 ">
-                            <div class="card p-3 text-center mt-1 hover hover-zoom">
-                                <h4>Total Calories Burned</h4>
-                                <p id="totalCalories" class="fs-3 text-danger">0</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="card p-3 text-center mt-1 hover hover-zoom">
-                                <h4>Average Duration</h4>
-                                <p id="averageDuration" class="fs-3 text-success">0 min</p>
-                            </div>
-                        </div>
+                <main class="container app-content stats-content">
+                    <div class="page-heading"><span class="page-kicker">YOUR PROGRESS</span><h1>Workout Visuals</h1><p>A closer look at the work you've put in.</p></div>
+                    <div class="stats-grid">
+                        <div class="card stat-card"><span>Total workouts</span><strong id="totalWorkouts">0</strong><small>Sessions logged</small></div>
+                        <div class="card stat-card"><span>Calories burned</span><strong id="totalCalories">0</strong><small>Total calories</small></div>
+                        <div class="card stat-card"><span>Average duration</span><strong id="averageDuration">0 min</strong><small>Per workout</small></div>
                     </div>
-            
-                    <!-- Charts -->
-                    <div class="row mt-5 p-3">
-                        <section class="container p-3">
-                            <div class="row">
-                                <div class="col-md-7 d-flex flex-column align-items-center">
-                                    <h5 class="text-center">Workout Types</h5>
-                                    <canvas id="barChart" class="p-1 hover-zoom" width="500px"></canvas>
-                                </div>
-                                <div class="col-md-5 mt-3">
-                                    <h5 class="text-center">Calories Burned</h5>
-                                    <canvas id="pieChart" class="hover-zoom"></canvas>
-                                </div>
-                            </div>
-                        
-                          </div>
-
-                        </section>
-                       
-                </div>
-                  
-                 
-    
+                    <div class="charts-grid">
+                        <section class="card chart-card"><h2>Workout types</h2><p>Your training breakdown</p><div class="chart-area"><canvas id="barChart"></canvas></div></section>
+                        <section class="card chart-card"><h2>Calories burned</h2><p>By workout type</p><div class="chart-area"><canvas id="pieChart"></canvas></div></section>
+                    </div>
+                </main>
             </div>
-    
- 
-        </section>   
+        </section>
     </div>
 
     <!-- Bootstrap & JavaScript -->

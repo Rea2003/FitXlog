@@ -13,3 +13,33 @@
 .landing-menu a{padding:13px 14px}
 .landing-menu .nav-cta{margin-top:8px}
 @media(max-width:767px){.landing-menu{left:0;right:0;min-width:0}}
+
+/* Shared app page layout */
+.app-body .app-content{max-width:1120px;padding:54px clamp(20px,5vw,64px) 80px;margin:0 auto}
+.page-heading{margin-bottom:32px}
+.page-kicker{color:#829b32;font-size:10px;font-weight:800;letter-spacing:2px}
+.page-heading h1{font-size:clamp(42px,5vw,60px);line-height:1;margin:12px 0;text-transform:uppercase}
+.page-heading p{color:#798076;font-size:14px;margin:0;line-height:1.6}
+.app-content>.card{max-width:760px;padding:28px!important}
+.app-content>.card h4{margin-bottom:22px}
+.app-content .form-control,.app-content .form-select{background-color:#fafbf8;min-height:45px}
+.app-content .btn{min-height:44px}
+.app-content .list-group-item{border-color:#e5e9df;padding:16px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.stat-card{padding:24px;min-height:155px;display:flex;flex-direction:column;align-items:flex-start}
+.stat-card span{color:#6e776a;font-size:12px;font-weight:700}
+.stat-card strong{font-family:'Barlow Condensed',Impact,sans-serif;font-size:42px;line-height:1.1;margin:12px 0 5px;color:#20291c}
+.stat-card small{font-size:11px;color:#9a9f96}
+.charts-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:18px}
+.chart-card{padding:26px;min-width:0}
+.app-body .chart-card h2{font-size:24px;margin:0;text-transform:none}
+.chart-card>p{color:#90988c;font-size:12px;margin:4px 0 20px}
+.chart-area{height:270px;position:relative;display:flex;justify-content:center}
+.chart-area canvas{max-height:100%;max-width:100%}
+.profile-grid .card{height:100%}
+.profile-grid .card h4{margin-bottom:18px}
+.details-page .glassmorphism{padding:36px!important}
+.details-page h2{font-size:38px;text-transform:uppercase;margin-bottom:24px}
+@media(max-width:991px) and (min-width:768px){.sidebar .nav-link{font-size:12px;padding:12px 8px}.sidebar .navbar{padding:16px 8px}.app-topbar{padding:0 20px}}
+@media(max-width:767px){.app-body .app-content{padding:35px 20px 65px!important}.stats-grid{grid-template-columns:1fr;gap:10px}.stat-card{min-height:0;padding:18px}.stat-card strong{font-size:36px;margin:8px 0 2px}.charts-grid{grid-template-columns:1fr}.chart-area{height:230px}.app-topbar{min-height:68px}.topbar-label{display:none}.topbar-links{margin-left:auto}.topbar-links .btn{margin-right:0!important}.profile-grid{gap:0!important}.details-page .glassmorphism{padding:26px!important}}
+@media(max-width:350px){.topbar-links .btn{font-size:10px;padding:6px}.app-topbar{padding-left:12px;padding-right:12px}}
