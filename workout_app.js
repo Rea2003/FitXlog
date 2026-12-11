@@ -1,506 +1,203 @@
-let user_details = []; 
-
+// All pages share this file; each initializer checks for the elements it needs.
+function readUsers() {
+    try {
+        const data = JSON.parse(localStorage.getItem('user_details') || '[]');
+        return Array.isArray(data) ? data : [];
+    } catch (_) {
+        return [];
+    }
+}
+function saveUsers(users) { localStorage.setItem('user_details', JSON.stringify(users)); }
+function getUser() { return readUsers()[0]; }
+function requireUser() {
+    const users = readUsers();
+    if (!users[0]) { alert('Please enter your details first.'); return null; }
+    users[0].workouts = Array.isArray(users[0].workouts) ? users[0].workouts : [];
+    users[0].goals = Array.isArray(users[0].goals) ? users[0].goals : [];
+    return users;
+}
+function positiveNumber(id) {
+    const field = document.getElementById(id);
+    const value = Number(field.value);
+    return field.value.trim() !== '' && Number.isFinite(value) && value > 0 ? value : null;
+}
 function take_user_details() {
-    let name = document.getElementById("name").value,
-        age = document.getElementById("age").value,
-        weight = document.getElementById("weight").value,
-        height = document.getElementById("height").value;
-
-    
-    if (!name || !age || !weight || !height) {
-        alert("Insert data first");
-        return; 
+    const name = document.getElementById('name').value.trim();
+    const age = positiveNumber('age'), weight = positiveNumber('weight'), height = positiveNumber('height');
+    if (!name || !age || !Number.isInteger(age) || !weight || !height) {
+        alert('Please enter your name and valid positive measurements. Age must be a whole number.');
+        return;
     }
-
-
-    let user = {
-        id: user_details.length + 1, 
-        name: name,
-        age: parseInt(age), 
-        weight: parseFloat(weight), 
-        height: parseFloat(height),
-        workouts: [],
-        goals: [],
-        achievements: ["First Workout Logged"],
-        challenge: {}
-    };
-
-  
-    user_details.push(user);
-    localStorage.setItem("user_details", JSON.stringify(user_details));
-    console.log(user_details);
-    
-
-    window.location.href="profile.html";
+    // Preserve existing training data when details are entered again.
+    const users = readUsers();
+    const user = users[0] || { id: 1, workouts: [], goals: [], achievements: [], challenge: {} };
+    Object.assign(user, { name, age, weight, height });
+    users[0] = user;
+    saveUsers(users);
+    window.location.href = 'profile.html';
 }
-
 function load_profile() {
-
-    let user_details = JSON.parse(localStorage.getItem("user_details")) || [],
-    user = user_details[0];
-
-    document.getElementById("display-name").innerText = user.name;
-    document.getElementById("display-age").innerText = user.age;
-    document.getElementById("display-weight").innerText = user.weight;
-    document.getElementById("display-height").innerText = user.height;
-    console.log(user_details);
-
-   
+    const user = getUser();
+    for (const key of ['name', 'age', 'weight', 'height']) {
+        const element = document.getElementById('display-' + key);
+        if (element) element.textContent = user && user[key] != null ? user[key] : '-';
+    }
 }
-function loadEntries(arg) {
-   
-    let section = arg + '-list',
-    user_details = JSON.parse(localStorage.getItem("user_details")) || [],
-    user = user_details[0],
-    entries = (arg === "workout") ? user.workouts : (arg === "goals") ? user.goals : [],
-    list = document.getElementById(section);
-
-    list.innerHTML = ""; 
-
+function makeEntry(text, detail, buttonLabel, pressed, onClick) {
+    const li = document.createElement('li');
+    li.className = 'list-group-item entry-item';
+    const info = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = text;
+    const small = document.createElement('small');
+    small.textContent = detail;
+    info.append(strong, small);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'entry-action';
+    button.textContent = buttonLabel;
+    button.setAttribute('aria-pressed', String(pressed));
+    button.addEventListener('click', onClick);
+    li.append(info, button);
+    return li;
+}
+function loadEntries(kind) {
+    const list = document.getElementById(kind + '-list');
+    if (!list) return;
+    const user = getUser();
+    const entries = user && Array.isArray(user[kind === 'workout' ? 'workouts' : 'goals']) ? user[kind === 'workout' ? 'workouts' : 'goals'] : [];
+    list.replaceChildren();
+    if (!entries.length) {
+        const li = document.createElement('li');
+        li.className = 'list-group-item empty-state';
+        li.textContent = user ? `No ${kind === 'workout' ? 'workouts' : 'goals'} yet.` : 'Create a profile to get started.';
+        list.appendChild(li);
+    }
     entries.forEach((entry, index) => {
-        let iconHTML = "",
-         detailsHTML = "";
-        
-        if (arg === "workout") {
-            
-            let isFavorite = entry.favorite ? 'bi-heart-fill text-danger' : 'bi-heart';
-            iconHTML = `<i class="bi ${isFavorite} favorite-icon" onclick="toggleFavorite(${index},'workout')"></i>`;
-            detailsHTML = `
-                <div>
-                    <strong>${entry.type}</strong> - ${entry.duration} min, ${entry.calories} cal
-                    <br><small>${entry.date}</small>
-                </div>
-            `;
-        } if (arg =="goals") {
-            
-            iconHTML = `<i class="bi bi-lightbulb trick-icon" onclick="toggleFavorite(${index},'goals')"></i>`;
-            detailsHTML = `
-                <div>
-                    <strong>${entry.Goaltype}</strong> - Target: ${entry.target}
-                    <br><small>${entry.date ? entry.date : ""}</small>
-                </div>
-            `;
+        if (kind === 'workout') {
+            list.appendChild(makeEntry(entry.type, `${entry.duration} min · ${entry.calories} cal · ${entry.date || ''}`, entry.favorite ? '♥ Favorited' : '♡ Favorite', !!entry.favorite, () => toggleFavorite(index, 'workout')));
+        } else {
+            list.appendChild(makeEntry(`${entry.Goaltype} · Target: ${entry.target}`, entry.date || '', entry.isdone ? '✓ Completed' : 'Mark complete', !!entry.isdone, () => toggleFavorite(index, 'goals')));
         }
-        
-        let li = document.createElement("li");
-        li.className = "list-group-item d-flex justify-content-between align-items-center mt-4 round p-3 bg-primary-subtle hover-zoom";
-        li.innerHTML = detailsHTML + iconHTML;
-        list.appendChild(li);
     });
-
-    console.log(`${arg} loaded:`, entries);
+    if (kind === 'goals') progressBar();
 }
-
-
 function workout_log() {
-    let user_details = JSON.parse(localStorage.getItem("user_details")) || [];
-
-    if (user_details.length === 0) {
-        alert("User profile not found. Please enter your details first.");
-        return;
-    }
-
-    console.log(user_details);
-    let user = user_details[0]; // Get first user
-
-
-    let workoutType = document.getElementById("workoutType").value,
-        duration = document.getElementById("duration").value,
-        calories = document.getElementById("calories").value,call = "workout";
-
-    if (!workoutType || !duration || !calories) {
-        alert("Please fill in all fields.");
-        return;
-    }
-
-    let workout = {
-        type: workoutType,
-        duration: parseInt(duration),
-        calories: parseInt(calories),
-        date: new Date().toISOString().split("T")[0],
-        favorite: false
-    };
-
-    user.workouts.push(workout);
-
-    // Save updated user_details back to localStorage
-    localStorage.setItem("user_details", JSON.stringify(user_details));
-
-    alert("Workout logged successfully!");
-
-    document.getElementById("workout-form").reset();
-
-    
-    loadEntries(call);
+    const users = requireUser();
+    if (!users) return;
+    const duration = positiveNumber('duration'), calories = positiveNumber('calories');
+    if (!duration || !calories) { alert('Please enter a positive duration and calories burned.'); return; }
+    users[0].workouts.push({ type: document.getElementById('workoutType').value, duration, calories, date: new Date().toISOString().slice(0, 10), favorite: false });
+    saveUsers(users);
+    document.getElementById('workout-form').reset();
+    loadEntries('workout');
 }
-
-
 function goal_log() {
-    let goal_type = document.getElementById("goalType").value,
-        target_value = document.getElementById("goalTarget").value,
-        user_details = JSON.parse(localStorage.getItem("user_details")) || [],
-        user = user_details[0],
-        movitation=['NEVER QUIT','WE DONT GIVEUP','NO PAIN NO GAIN','IT JUST GETTING STARTED'],
-        counter=Math.floor(Math.random()*4);
- 
-        
-    // Create a new goal object
-    let user_goal = {
-        Goaltype: goal_type,
-        target: parseInt(target_value),
-        isdone: false,
-        date: new Date().toISOString().split("T")[0] 
-    };
-
-    user.goals.push(user_goal);
-
-    localStorage.setItem("user_details", JSON.stringify(user_details));
-
-    alert("Goal logged successfully!");
-
-    document.getElementById("goal-form").reset();
-    alert(movitation[counter]);
-
-    // Reload goal
-    loadEntries("goals");
+    const users = requireUser();
+    if (!users) return;
+    const target = positiveNumber('goalTarget');
+    if (!target) { alert('Please enter a positive target.'); return; }
+    users[0].goals.push({ Goaltype: document.getElementById('goalType').value, target, isdone: false, date: new Date().toISOString().slice(0, 10) });
+    saveUsers(users);
+    document.getElementById('goal-form').reset();
+    loadEntries('goals');
 }
-
-function loadFavoriteWorkouts() {
-
-    let user_details = JSON.parse(localStorage.getItem("user_details")) || [],
-    user = user_details[0];
-
-    if (user_details.length === 0) {
-        console.log("No user data found.");
-        return;
-    }
-
-    
-    // Check workout length
-    if (!user.workouts || user.workouts.length === 0) {
-        console.log("No workouts found.");
-        document.getElementById("workout-list").innerHTML = `<p>No favorite workouts yet.</p>`;
-        return;
-    }
-
-
-    // Filter favorite workouts
-    let favoriteWorkouts = user.workouts.filter(workout => workout.favorite);
-
-    let list = document.getElementById("workout-list");
-    list.innerHTML = ""; // Clear previous entries
-
-   
-    if (favoriteWorkouts.length === 0) {
-        list.innerHTML = `<p>No favorite workouts yet.</p>`;
-        return;
-    }
-
-    // Loop through 
-    favoriteWorkouts.forEach((workout, index) => {
-        let li = document.createElement("li");
-        li.className = "list-group-item d-flex justify-content-between align-items-center mt-4 round p-3 bg-warning-subtle hover-zoom";
-
-        li.innerHTML = `
-            <div>
-                <strong>${workout.type}</strong> - ${workout.duration} min, ${workout.calories} cal
-                <br><small>${workout.date}</small>
-            </div>
-            <i class="bi bi-heart-fill text-danger favorite-icon " onclick="toggleFavorite(${index}, 'workouts')"></i>
-        `;
-
-        list.appendChild(li);
-    });
-
-    console.log("Favorite workouts loaded:", favoriteWorkouts);
+function logging(kind) { if (kind === 'goals') goal_log(); else if (kind === 'Workoutlog' || kind === 'workout') workout_log(); }
+function toggleFavorite(index, property) {
+    const users = requireUser();
+    if (!users) return;
+    const isGoal = property === 'goals';
+    const entry = (isGoal ? users[0].goals : users[0].workouts)[index];
+    if (!entry) return;
+    const key = isGoal ? 'isdone' : 'favorite';
+    entry[key] = !entry[key];
+    saveUsers(users);
+    if (isGoal) loadEntries('goals');
+    else { loadEntries('workout'); loadFavoriteWorkouts(); }
 }
-
-// load favourite workout 
-document.addEventListener("DOMContentLoaded", loadFavoriteWorkouts);
-
-
-//function call other functions
-function logging(params) {
-    let retrun_func=params=="Workoutlog"?workout_log():goal_log();
-    
-
-}
-
-
 function progressBar() {
-    let user_details = JSON.parse(localStorage.getItem("user_details")) || [],
-    user = user_details[0];
-
-
-
-    
-    let completedGoals = user.goals.filter(goal => goal.isdone).length;
-    let totalGoals = user.goals.length;
-
-    let progress = Math.round((completedGoals / totalGoals) * 100);
-
-    progress = Math.max(0, Math.min(progress, 100));
-
-    updateProgressUI(progress);
-
-   
+    const user = getUser();
+    const goals = user && Array.isArray(user.goals) ? user.goals : [];
+    const completed = goals.filter(goal => goal.isdone).length;
+    const progress = goals.length ? Math.round(completed / goals.length * 100) : 0;
+    const bar = document.querySelector('.progress-bar');
+    const summary = document.getElementById('progress-summary');
+    if (bar) { bar.style.width = `${progress}%`; bar.setAttribute('aria-valuenow', String(progress)); }
+    if (summary) summary.textContent = `${completed} of ${goals.length} goals completed · ${progress}%`;
 }
-
-
-function updateProgressUI(progress) {
-    let progressBar = document.querySelector(".progress-bar");
-
-    if (progressBar) {
-        progressBar.style.width = `${progress}%`;
-        progressBar.setAttribute("aria-valuenow", progress);
-        progressBar.innerText = `${progress}%`;
+function loadFavoriteWorkouts() {
+    if (!document.getElementById('display-name')) return;
+    const list = document.getElementById('workout-list');
+    if (!list) return;
+    const user = getUser();
+    const workouts = user && Array.isArray(user.workouts) ? user.workouts : [];
+    list.replaceChildren();
+    workouts.forEach((workout, index) => {
+        if (workout.favorite) list.appendChild(makeEntry(workout.type, `${workout.duration} min · ${workout.calories} cal · ${workout.date || ''}`, '♥ Favorited', true, () => toggleFavorite(index, 'workout')));
+    });
+    if (!list.children.length) {
+        const li = document.createElement('li'); li.className = 'list-group-item empty-state'; li.textContent = 'No favorite workouts yet.'; list.appendChild(li);
     }
 }
-
-
-document.addEventListener("DOMContentLoaded", progressBar);
-
-
-
-function toggleFavorite(arg, property) {
-    let user_details = JSON.parse(localStorage.getItem("user_details")) || [],
-    user = user_details[0];
-
-    if (user_details.length === 0) {
-        console.log("No user data found");
-        return;
-    }
-
-
-    let iconClass = (property === "workout") ? "favorite-icon" : "trick-icon";
-    let icons = document.querySelectorAll(`.${iconClass}`);
-
-    
-    if (property === "workout") {
-    
-        user.workouts[arg].favorite = !user.workouts[arg].favorite;
-        let isFavorite = user.workouts[arg].favorite;
-
-    
-        icons[arg].className = `bi ${isFavorite ? 'bi-heart-fill text-danger' : 'bi-heart'} favorite-icon`;
-
-    } if (property === "goals") {
-  
-        user.goals[arg].isdone = !user.goals[arg].isdone;
-        let isDone = user.goals[arg].isdone;
-        console.log(isDone);
-        
-        icons[arg].className = ` onclick=${progressBar()}bi ${isDone ? 'bi-lightbulb-fill text-warning' : 'bi-lightbulb'} trick-icon`;
-        
-
-       
-    }
-
-    localStorage.setItem("user_details", JSON.stringify(user_details));
-
-}
-
-
-
-
 function statistics_func() {
-    let user_details = JSON.parse(localStorage.getItem("user_details")) || [],
-    user = user_details[0]; 
-
-    if (user_details.length === 0) {
-        console.log("No user data found");
-        return;
-    }
-
-    
-    let total_workouts = user.workouts.length; // sum of workouts
-    let total_calburnt = user.workouts.reduce((sum, w) => sum + w.calories, 0);
-
-    let validDurations = user.workouts
-    .map(w => w.duration).filter(duration => duration > 0); // filter duration >0
-  
-    let Avg_duration = validDurations.reduce((sum, duration) => { return sum + duration
-
-    }, 0);
-    
-    
-
-    document.getElementById("totalWorkouts").textContent =total_workouts;
-    document.getElementById("totalCalories").textContent = total_calburnt;
-    document.getElementById("averageDuration").textContent = Avg_duration/total_workouts;
-
-
-    let workoutTypes = {};
-
-    user.workouts.forEach(workout => {
-        if (!workoutTypes[workout.type]) {
-            workoutTypes[workout.type] = { duration: 0, calories: 0 };
-        }
-        workoutTypes[workout.type].duration += workout.duration;
-        workoutTypes[workout.type].calories += workout.calories;
-    });
-
-    let labels = Object.keys(workoutTypes);
-    let durations = labels.map(type => workoutTypes[type].duration);
-    let calories = labels.map(type => workoutTypes[type].calories);
-
-    
-    drawBarChart(labels, durations);
-    drawPieChart(labels, calories);
+    const total = document.getElementById('totalWorkouts');
+    if (!total) return;
+    const user = getUser();
+    const workouts = user && Array.isArray(user.workouts) ? user.workouts : [];
+    const calories = workouts.reduce((sum, w) => sum + (Number(w.calories) || 0), 0);
+    const duration = workouts.reduce((sum, w) => sum + (Number(w.duration) || 0), 0);
+    total.textContent = workouts.length;
+    document.getElementById('totalCalories').textContent = calories;
+    document.getElementById('averageDuration').textContent = `${workouts.length ? Math.round(duration / workouts.length * 10) / 10 : 0} min`;
+    if (typeof Chart === 'undefined') return;
+    const types = {};
+    workouts.forEach(w => { const type = w.type || 'Other'; if (!types[type]) types[type] = { duration: 0, calories: 0 }; types[type].duration += Number(w.duration) || 0; types[type].calories += Number(w.calories) || 0; });
+    const labels = Object.keys(types);
+    const colors = ['#a4c83d', '#334d39', '#dbb66e', '#819a8b'];
+    const draw = (id, type, label, values) => {
+        const canvas = document.getElementById(id);
+        if (!canvas) return;
+        new Chart(canvas, { type, data: { labels, datasets: [{ label, data: values, backgroundColor: colors, borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, ...(type === 'bar' ? { scales: { y: { beginAtZero: true } } } : {}) } });
+    };
+    draw('barChart', 'bar', 'Total duration (minutes)', labels.map(type => types[type].duration));
+    draw('pieChart', 'pie', 'Calories burned', labels.map(type => types[type].calories));
 }
-
-
-// Bar Chart
-function drawBarChart(labels, durations) {
-    let ctx = document.getElementById('barChart').getContext('2d'); // bar id canvas
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: labels,
-            datasets: [{
-                label: 'Total Duration (minutes)',
-                data: durations,
-                backgroundColor: ['#ff6384', '#36a2eb', '#ffcd56', '#4bc0c0'],
-                borderColor: 'rgba(54, 162, 235, 1)',
-                borderWidth: 1
-            }]
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: { beginAtZero: true }
-                
-            }
-            
-        }
-    });
-}
-
-// Pie Chart
-function drawPieChart(labels, calories) {
-    let ctx = document.getElementById('pieChart').getContext('2d'); // pie id canvas
-    new Chart(ctx, {
-        type: 'pie',
-        data: {
-            labels: labels,
-            datasets: [{
-                label: 'Calories Burned',
-                data: calories,
-                backgroundColor: ['#ff6384', '#36a2eb', '#ffcd56', '#4bc0c0'],
-                borderWidth: 1
-            }]
-        },
-        options: {
-            responsive: true
-            
-        }
-    });
-}
-
-
-document.addEventListener("DOMContentLoaded", statistics_func);
-
 function updateAchievements() {
-    let user_details = JSON.parse(localStorage.getItem("user_details")) || [];
-
-    if (user_details.length === 0) {
-        console.log("No user data found.");
-        return;
-    }
-
-    let user = user_details[0],
-    badgesElement = document.getElementById("badges");
-
-    if (!user.achievements || user.achievements.length === 0 || user.workouts.length==0) {
-        badgesElement.innerHTML = "🏆 No achievements yet";
-        return;
-    }
-    
-    
-    badgesElement.innerHTML = user.achievements.map(achievement => `🏅 ${achievement}`).join("<br>");
+    const badges = document.getElementById('badges');
+    if (!badges) return;
+    const user = getUser();
+    badges.textContent = user && Array.isArray(user.workouts) && user.workouts.length ? '🏅 First Workout Logged' : '🏆 No achievements yet';
 }
-
-// Function challenge countdown
+let challengeInterval;
 function startChallenge() {
-    let challengeElement = document.getElementById("challenge-time"),
-    user_details = JSON.parse(localStorage.getItem("user_details")) || [],
-    user = user_details[0];
-
-   
-    // Set the challenge 
-    let endDate = new Date();
-    endDate.setDate(endDate.getDate() + 7);
-
-    user.challenge.endDate = endDate.toISOString();
-    localStorage.setItem("user_details", JSON.stringify(user_details));
-
-    updateChallengeCountdown();
+    const users = requireUser();
+    if (!users) return;
+    const end = new Date(); end.setDate(end.getDate() + 7);
+    users[0].challenge = { ...(users[0].challenge || {}), endDate: end.toISOString() };
+    saveUsers(users); updateChallengeCountdown();
 }
-
-// Function to update the challenge 
 function updateChallengeCountdown() {
-    let challengeElement = document.getElementById("challenge-time");
-    let user_details = JSON.parse(localStorage.getItem("user_details")) || [];
-
-    if (user_details.length === 0 || !user_details[0].challenge.endDate) {
-        challengeElement.innerText = "No challenge set";
-        return;
-    }
-
-    let endDate = new Date(user_details[0].challenge.endDate);
-    let interval = setInterval(() => {
-        let now = new Date();
-        let timeLeft = endDate - now;
-
-        if (timeLeft <= 0) {
-            clearInterval(interval);
-            challengeElement.innerText = "🎉 Challenge Completed!";
-            return;
-        }
-
-        let days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
-        let hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        let minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-        let seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
-
-        challengeElement.innerText = `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s left`;
-    }, 1000);
+    const element = document.getElementById('challenge-time');
+    if (!element) return;
+    clearInterval(challengeInterval);
+    const user = getUser();
+    const end = user && user.challenge && Date.parse(user.challenge.endDate);
+    if (!end) { element.textContent = 'No challenge set'; return; }
+    const tick = () => {
+        const left = end - Date.now();
+        if (left <= 0) { clearInterval(challengeInterval); element.textContent = '🎉 Challenge Completed!'; return; }
+        const seconds = Math.floor(left / 1000);
+        element.textContent = `⏳ ${Math.floor(seconds / 86400)}d ${Math.floor(seconds % 86400 / 3600)}h ${Math.floor(seconds % 3600 / 60)}m ${seconds % 60}s left`;
+    };
+    tick();
+    if (end > Date.now()) challengeInterval = setInterval(tick, 1000);
 }
-
-//load fuctions
-document.addEventListener("DOMContentLoaded", () => {
-    updateAchievements();
-    updateChallengeCountdown();
-});
-
 function clearUserData() {
-    let confirmClear = confirm("⚠️ Are you sure you want to clear all your data? This action cannot be undone.");
-    
-    if (!confirmClear) {
-        return; 
-    }
-
-    // Clear localStorage
-    localStorage.removeItem("user_details");
-
-    // Reset UI elements
-    document.getElementById("display-name").innerText = "-";
-    document.getElementById("display-age").innerText = "-";
-    document.getElementById("display-weight").innerText = "-";
-    document.getElementById("display-height").innerText = "-";
-    document.getElementById("workout-list").innerHTML = `<p>No workouts logged yet.</p>`;
-    document.getElementById("goals-list").innerHTML = `<p>No goals logged yet.</p>`;
-    document.getElementById("badges").innerText = "🏆 No achievements yet";
-    document.getElementById("challenge-time").innerText = "No challenge set";
-    document.getElementById("challenge-time").innerHTML="<p>No challenges yet</p>"
-
-    // Reset progress bar
-    let progressBar = document.querySelector(".progress-bar");
-    if (progressBar) {
-        progressBar.style.width = "0%";
-        progressBar.innerText = "0%";
-    }
-
-    alert("✅ All data has been cleared!");
- 
-    }
+    if (!confirm('Are you sure you want to clear all your data? This cannot be undone.')) return;
+    localStorage.removeItem('user_details');
+    clearInterval(challengeInterval);
+    load_profile(); loadFavoriteWorkouts(); updateAchievements(); updateChallengeCountdown();
+}
+document.addEventListener('DOMContentLoaded', () => {
+    loadFavoriteWorkouts(); statistics_func(); progressBar(); updateAchievements(); updateChallengeCountdown();
+});

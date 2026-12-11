@@ -50,10 +50,10 @@
                 </nav>
 
                 <!-- Profile Section -->
-                <div class="container mt-4">
-                    <h2 class="text-center"><i class="bi bi-person me-2"></i> Profile</h2>
+                <div class="container app-content">
+                    <div class="page-heading"><span class="page-kicker">YOUR SPACE</span><h1>Your Profile</h1><p>Your details and achievements, all in one place.</p></div>
                     
-                    <div class="row  mt-5 p-4">
+                    <div class="row g-4 profile-grid">
                         <!-- Profile Form -->
                         <div class="col-md-6 ">
                             <div class="card p-4 bg-light">
@@ -72,13 +72,13 @@
                                         <p><strong>Height:</strong> <span id="display-height">-</span> cm</p>
                                     </div>
                                 
-                                    <button type="button" class="btn btn-danger w-100 mt-2" onclick="clearUserData()"><a class="text-white text-decoration-none" href="index.html">Clear Profile</a></button>
+                                    <button type="button" class="btn btn-danger w-100 mt-2" onclick="clearUserData()">Clear Profile</button>
                                 </form>
                             </div>
                         </div>
 
                         <!-- Achievements & Countdown -->
-                        <div class="col-md-6 p-1 ">
+                        <div class="col-md-6">
                             <div class="card p-4 bg-light">
                                 <h4>Your Achievements</h4>
                                 <p id="badges">🏆 No achievements yet</p>
@@ -89,7 +89,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mt-5 ms-2" onload="loadFavoriteWorkouts()">
+                    <div class="row mt-5">
                         <section class="mt-4">
                             <h4>Favourite Workouts</h4>
                             <ul id="workout-list" class="list-group"></ul>
